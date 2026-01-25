@@ -37,6 +37,11 @@ const router = createRouter({
                     component: () => import('@/views/ExpenseView.vue'),
                 },
                 {
+                    path: 'expense/create',
+                    name: 'expense-create',
+                    component: () => import('@/views/ExpenseCreateView.vue'),
+                },
+                {
                     path: 'installment',
                     name: 'installment',
                     component: () => import('@/views/InstallmentView.vue'),
@@ -48,8 +53,12 @@ const router = createRouter({
                 },
                 {
                     path: 'settings',
-                    name: 'settings',
                     component: () => import('@/views/SettingsView.vue'),
+                },
+                {
+                    path: 'transactions/create',
+                    name: 'transaction-create',
+                    component: () => import('@/views/TransactionInputView.vue'),
                 }
             ]
         }

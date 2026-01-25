@@ -6,7 +6,8 @@ import {
   CreditCard, 
   BarChart3, 
   Settings, 
-  X
+  X,
+  Wallet
 } from 'lucide-vue-next';
 
 const props = defineProps<{
@@ -49,18 +50,16 @@ function closeMobileSidebar() {
         : 'translate-y-full lg:translate-y-0'
     ]"
   >
-    <div class="lg:hidden pt-3 pb-2 flex justify-center bg-gradient-to-b from-gray-50 to-white dark:from-gray-700 dark:to-gray-800">
+    <div class="lg:hidden pt-3 pb-2 flex justify-center bg-linear-to-b from-gray-50 to-white dark:from-gray-700 dark:to-gray-800">
       <div class="w-12 h-1.5 bg-gray-300 dark:bg-gray-600 rounded-full"></div>
     </div>
-    <div class="p-6 lg:p-8 flex items-center justify-between border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-700 dark:to-gray-800">
+    <div class="p-6 lg:p-8 flex items-center justify-between border-b border-gray-200 dark:border-gray-700 bg-linear-to-r from-blue-50 to-indigo-50 dark:from-gray-700 dark:to-gray-800">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg">
-          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+        <div class="w-10 h-10 rounded-xl bg-linear-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg">
+          <Wallet :size="24" class="text-white" />
         </div>
         <div>
-          <h1 class="text-xl lg:text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+          <h1 class="text-xl lg:text-2xl font-bold bg-linear-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
             FinApp
           </h1>
           <p class="text-xs text-gray-500 font-medium">Finance Manager</p>

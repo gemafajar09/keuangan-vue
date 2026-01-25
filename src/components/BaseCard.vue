@@ -13,7 +13,7 @@ defineProps<{
       variant === 'glass' 
         ? 'bg-surface-light/60 backdrop-blur-xl border-white/10 shadow-elegant' 
         : variant === 'gradient'
-        ? 'bg-gradient-to-br from-surface-light to-surface-dark border-white/5 shadow-elegant'
+        ? 'bg-linear-to-br from-surface-light to-surface-dark border-white/5 shadow-elegant'
         : 'bg-surface-light border-white/5 shadow-elegant',
       hoverable ? 'hover:shadow-elegant-lg hover:scale-[1.01] hover:border-white/10 cursor-pointer' : ''
     ]"

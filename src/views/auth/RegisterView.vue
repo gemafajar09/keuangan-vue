@@ -3,9 +3,8 @@ import { ref } from 'vue';
 import { useAuthStore } from '@/stores/auth';
 import { useRouter } from 'vue-router';
 import AuthLayout from '@/layouts/AuthLayout.vue';
-import BaseButton from '@/components/BaseButton.vue';
-import BaseInput from '@/components/BaseInput.vue';
-import { User, Mail, Lock, UserPlus } from 'lucide-vue-next';
+
+import { User, Mail, Lock, UserPlus, CircleX } from 'lucide-vue-next';
 
 const authStore = useAuthStore();
 const router = useRouter();
@@ -67,9 +66,7 @@ const handleRegister = async () => {
       <!-- Form Card -->
       <div class="bg-surface-light/90 backdrop-blur-2xl py-8 px-6 shadow-elegant-lg rounded-2xl border border-white/10">
         <div v-if="errorMsg" class="mb-6 bg-danger/10 border border-danger/30 text-danger-light px-4 py-3.5 rounded-xl backdrop-blur-sm animate-slide-down flex items-center gap-2">
-          <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
-          </svg>
+          <CircleX class="w-5 h-5 flex-shrink-0" />
           <span class="block sm:inline font-medium">{{ errorMsg }}</span>
         </div>
 

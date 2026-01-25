@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import { authApi } from '@/api/auth';
 import type { User } from '@/types/User';
+import type { LoginCredential } from '@/types/auth';
 
 export const useAuthStore = defineStore('auth', () => {
     const user = ref<User | null>(null);
@@ -9,12 +10,12 @@ export const useAuthStore = defineStore('auth', () => {
 
     const isAuthenticated = computed(() => !!user.value);
 
-    async function login(credentials: any) {
+    async function login(credentials: LoginCredential) {
         loading.value = true;
         try {
-            await authApi.login(credentials);
+            const res = await authApi.login(credentials);
             await fetchUser();
-            return true;
+            return res;
         } catch (error) {
             console.error('Login failed', error);
             throw error;
@@ -26,9 +27,9 @@ export const useAuthStore = defineStore('auth', () => {
     async function register(data: any) {
         loading.value = true;
         try {
-            await authApi.register(data);
+            const res = await authApi.register(data);
             await fetchUser();
-            return true;
+            return res;
         } catch (error) {
             console.error('Registration failed', error);
             throw error;
@@ -53,7 +54,7 @@ export const useAuthStore = defineStore('auth', () => {
         loading.value = true;
         try {
             const { data } = await authApi.me();
-            user.value = data;
+            user.value = (data as any).data || data;
         } catch (error) {
             user.value = null;
             throw error;

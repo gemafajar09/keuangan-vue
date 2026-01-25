@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+import { useFormErrors } from '@/composables/useForm';
+import { CircleAlert } from 'lucide-vue-next';
+
 const props = defineProps<{
   modelValue: string | number;
   label?: string;
@@ -7,9 +11,19 @@ const props = defineProps<{
   error?: string;
   id?: string;
   icon?: any;
+  name?: string;
 }>();
 
 const emit = defineEmits(['update:modelValue']);
+
+// Auto-inject errors if inside a useForm context
+const globalErrors = useFormErrors();
+
+const errorMessage = computed(() => {
+  if (props.error) return props.error;
+  if (props.name && globalErrors.value[props.name]) return globalErrors.value[props.name];
+  return '';
+});
 </script>
 
 <template>
@@ -20,21 +34,22 @@ const emit = defineEmits(['update:modelValue']);
         :is="icon" 
         :class="[
           'absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 pointer-events-none z-10 transition-colors duration-300',
-          error ? 'text-danger' : 'text-gray-500 group-focus-within:text-accent'
+          errorMessage ? 'text-red-500' : 'text-gray-500 dark:text-gray-400 group-focus-within:text-blue-500 dark:group-focus-within:text-blue-400'
         ]"
       />
       <input
         :id="id"
+        :name="name"
         :type="type || 'text'"
         :value="modelValue"
         @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
         :placeholder="placeholder || ' '"
         :class="[
-          'peer w-full px-4 py-3.5 bg-surface-light border-2 rounded-xl shadow-sm placeholder-transparent focus:outline-none transition-all duration-300',
+          'peer w-full px-4 py-3.5 bg-white dark:bg-gray-800 border-2 rounded-xl shadow-sm placeholder-transparent focus:outline-none transition-all duration-300 text-gray-900 dark:text-white',
           icon ? 'pl-12' : 'pl-4',
-          error 
-            ? 'border-danger/50 text-red-100 focus:border-danger focus:ring-2 focus:ring-danger/20 focus:shadow-glow-danger' 
-            : 'border-surface-light text-gray-100 focus:border-accent focus:ring-2 focus:ring-accent/20 focus:shadow-glow hover:border-gray-600',
+          errorMessage 
+            ? 'border-red-500/50 dark:border-red-500/50 text-red-900 dark:text-red-100 focus:border-red-500 focus:ring-2 focus:ring-red-500/20' 
+            : 'border-gray-200 dark:border-gray-700 focus:border-blue-500 dark:focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 hover:border-gray-300 dark:hover:border-gray-600',
         ]"
       />
       <label 
@@ -43,20 +58,18 @@ const emit = defineEmits(['update:modelValue']);
         :class="[
           'absolute left-4 transition-all duration-300 pointer-events-none font-medium',
           icon ? 'left-12' : 'left-4',
-          'peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:font-normal',
-          'peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:bg-surface-light peer-focus:px-2 peer-focus:font-semibold',
-          'top-0 -translate-y-1/2 text-xs bg-surface-light px-2',
-          error ? 'text-danger peer-focus:text-danger' : 'text-gray-400 peer-focus:text-accent'
+          'peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:font-normal peer-placeholder-shown:text-gray-500 dark:peer-placeholder-shown:text-gray-400',
+          'peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:bg-white dark:peer-focus:bg-gray-800 peer-focus:px-2 peer-focus:font-semibold',
+          'top-0 -translate-y-1/2 text-xs bg-white dark:bg-gray-800 px-2',
+          errorMessage ? 'text-red-500 peer-focus:text-red-500' : 'text-gray-500 dark:text-gray-400 peer-focus:text-blue-500 dark:peer-focus:text-blue-400'
         ]"
       >
         {{ label }}
       </label>
     </div>
-    <p v-if="error" class="mt-2 text-sm text-danger flex items-center gap-1.5 animate-slide-down">
-      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
-      </svg>
-      {{ error }}
+    <p v-if="errorMessage" class="mt-2 text-sm text-red-500 flex items-center gap-1.5 animate-slide-down">
+      <CircleAlert :size="16" />
+      {{ errorMessage }}
     </p>
   </div>
 </template>

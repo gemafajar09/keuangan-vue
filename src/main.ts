@@ -9,6 +9,16 @@ import './style.css'
 
 const app = createApp(App)
 
+// Register all components globally
+const modules = import.meta.glob('./components/*.vue', { eager: true })
+
+for (const path in modules) {
+    const componentName = path.split('/').pop()?.replace(/\.\w+$/, '')
+    if (componentName) {
+        app.component(componentName, (modules[path] as any).default)
+    }
+}
+
 app.use(createPinia())
 app.use(router)
 app.use(Toast, {

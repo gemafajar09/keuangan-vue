@@ -30,17 +30,17 @@ const sizeClasses = computed(() => {
 const variantClasses = computed(() => {
   switch (props.variant) {
     case 'primary':
-      return 'border border-primary-600/20 text-white bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 focus:ring-primary-500 shadow-elegant hover:shadow-elegant-lg';
+      return 'border border-primary-600/20 dark:border-primary-700/30 text-white bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-700 dark:to-primary-800 hover:from-primary-700 hover:to-primary-800 dark:hover:from-primary-600 dark:hover:to-primary-700 focus:ring-primary-500 dark:focus:ring-primary-600 shadow-lg dark:shadow-primary-900/50 hover:shadow-xl';
     case 'gradient':
-      return 'border border-accent/20 text-white bg-gradient-purple hover:shadow-glow-lg focus:ring-accent shadow-elegant hover:shadow-glow';
+      return 'border border-purple-600/20 dark:border-purple-700/30 text-white bg-gradient-purple dark:from-purple-700 dark:to-violet-800 hover:shadow-glow-lg focus:ring-purple-500 dark:focus:ring-purple-600 shadow-lg dark:shadow-purple-900/50 hover:shadow-glow';
     case 'secondary':
-      return 'border border-surface-light text-gray-200 bg-surface hover:bg-surface-light focus:ring-accent shadow-md hover:shadow-lg';
+      return 'border border-gray-300 dark:border-dark-600 text-gray-700 dark:text-gray-200 bg-white dark:bg-dark-700 hover:bg-gray-50 dark:hover:bg-dark-600 focus:ring-blue-500 dark:focus:ring-blue-600 shadow-md dark:shadow-dark-900/50 hover:shadow-lg';
     case 'danger':
-      return 'border border-danger/20 text-white bg-gradient-danger hover:shadow-glow-danger focus:ring-danger shadow-elegant hover:shadow-elegant-lg';
+      return 'border border-red-600/20 dark:border-red-700/30 text-white bg-gradient-danger dark:from-red-700 dark:to-rose-800 hover:shadow-glow-danger focus:ring-red-500 dark:focus:ring-red-600 shadow-lg dark:shadow-red-900/50 hover:shadow-xl';
     case 'success':
-      return 'border border-success/20 text-white bg-gradient-success hover:shadow-glow-success focus:ring-success shadow-elegant hover:shadow-elegant-lg';
+      return 'border border-green-600/20 dark:border-green-700/30 text-white bg-gradient-success dark:from-green-700 dark:to-emerald-800 hover:shadow-glow-success focus:ring-green-500 dark:focus:ring-green-600 shadow-lg dark:shadow-green-900/50 hover:shadow-xl';
     default:
-      return 'border border-primary-600/20 text-white bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 focus:ring-primary-500 shadow-elegant hover:shadow-elegant-lg';
+      return 'border border-primary-600/20 dark:border-primary-700/30 text-white bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-700 dark:to-primary-800 hover:from-primary-700 hover:to-primary-800 dark:hover:from-primary-600 dark:hover:to-primary-700 focus:ring-primary-500 dark:focus:ring-primary-600 shadow-lg dark:shadow-primary-900/50 hover:shadow-xl';
   }
 });
 </script>

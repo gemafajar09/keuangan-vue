@@ -1,12 +1,13 @@
 import { useApi } from '@/composables/useApi';
 import { ENDPOINTS } from '@/constants/endpoints';
 import type { User } from '@/types/User';
+import type { LoginCredential, AuthResponse } from '@/types/auth';
 
 const { get, post } = useApi();
 
 export const authApi = {
-    async login(credentials: { email: string; password: string }) {
-        return post(ENDPOINTS.AUTH.AUTH_LOGIN, credentials);
+    async login(credentials: LoginCredential) {
+        return post<AuthResponse>(ENDPOINTS.AUTH.AUTH_LOGIN, credentials);
     },
 
     async register(data: any) {
