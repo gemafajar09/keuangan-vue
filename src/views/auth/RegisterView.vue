@@ -48,7 +48,6 @@ const handleRegister = async () => {
 <template>
   <AuthLayout>
     <div class="space-y-8">
-      <!-- Header -->
       <div class="text-center">
         <div class="flex justify-center mb-4">
           <div class="w-16 h-16 bg-gradient-purple rounded-2xl flex items-center justify-center shadow-glow-lg ring-2 ring-accent/20">
@@ -63,7 +62,6 @@ const handleRegister = async () => {
         </p>
       </div>
 
-      <!-- Form Card -->
       <div class="bg-surface-light/90 backdrop-blur-2xl py-8 px-6 shadow-elegant-lg rounded-2xl border border-white/10">
         <div v-if="errorMsg" class="mb-6 bg-danger/10 border border-danger/30 text-danger-light px-4 py-3.5 rounded-xl backdrop-blur-sm animate-slide-down flex items-center gap-2">
           <CircleX class="w-5 h-5 flex-shrink-0" />

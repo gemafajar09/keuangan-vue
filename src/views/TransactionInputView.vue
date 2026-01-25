@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
-import { accountApi, type Account } from '@/api/account';
-import { transactionApi, type TransactionPayload } from '@/api/transaction';
+import { accountApi } from '@/api/account';
+import { transactionApi } from '@/api/transaction';
 import { Trash2 } from 'lucide-vue-next';
+import type { Account } from '@/types/Account';
+import type { TransactionPayload } from '@/types/Transaction';
 
 const router = useRouter();
 const accounts = ref<Account[]>([]);

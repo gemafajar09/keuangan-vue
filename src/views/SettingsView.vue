@@ -4,7 +4,6 @@ import { Settings } from 'lucide-vue-next';
 
 <template>
   <div class="space-y-6">
-    <!-- Header Section -->
     <div class="bg-linear-to-r from-gray-600 to-slate-700 dark:from-gray-700 dark:to-slate-800 rounded-2xl p-6 md:p-8 shadow-lg dark:shadow-dark-900/50 border border-gray-400/20 dark:border-gray-600/20 transition-colors duration-300">
       <div class="flex items-center gap-4">
         <div class="p-4 bg-white/20 dark:bg-white/10 rounded-2xl backdrop-blur-sm">
@@ -17,7 +16,6 @@ import { Settings } from 'lucide-vue-next';
       </div>
     </div>
 
-    <!-- Content -->
     <div class="bg-white dark:bg-dark-800 rounded-2xl p-8 md:p-12 shadow-lg dark:shadow-dark-900/50 border border-gray-200 dark:border-dark-700 transition-colors duration-300">
       <div class="flex flex-col items-center justify-center py-12">
         <div class="p-6 bg-gray-50 dark:bg-gray-700/30 rounded-full mb-6">

@@ -6,8 +6,8 @@ import { useToast } from 'vue-toastification';
 import { Mail, Lock, LogIn, Eye, EyeOff, Wallet, Loader2 } from 'lucide-vue-next';
 import { z } from 'zod';
 import { useForm } from '@/composables/useForm';
-import BaseInput from '@/components/BaseInput.vue';
-import BaseCheckbox from '@/components/BaseCheckbox.vue';
+import BaseInput from '@/components/Base/BaseInput.vue';
+import BaseCheckbox from '@/components/Base/BaseCheckbox.vue';
 
 const router = useRouter();
 const authStore = useAuthStore();

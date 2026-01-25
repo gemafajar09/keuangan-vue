@@ -14,11 +14,6 @@ const summary = ref<Summary>({
 
 onMounted(async () => {
   try {
-    // In a real app, un-comment this
-    // const { data } = await financeApi.getSummary();
-    // summary.value = data;
-    
-    // Mock data for demonstration
     setTimeout(() => {
       summary.value = {
         total_income: 15000000,

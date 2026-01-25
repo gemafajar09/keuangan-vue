@@ -22,7 +22,6 @@ const fetchExpenses = async () => {
     loading.value = true;
     try {
         const response = await financeApi.getExpenses();
-        // Handle response wrapper if necessary, assuming direct array or data property
         expenses.value = response.data || [];
     } catch (error) {
         console.error('Failed to fetch expenses:', error);
@@ -46,7 +45,6 @@ onMounted(() => {
 
 <template>
     <div class="space-y-6">
-        <!-- Header Section with modern design -->
         <div class="bg-linear-to-r from-red-500 to-rose-600 dark:from-red-700 dark:to-rose-800 rounded-2xl p-6 md:p-8 shadow-lg dark:shadow-dark-900/50 border border-red-400/20 dark:border-red-600/20 transition-colors duration-300">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
@@ -63,7 +61,6 @@ onMounted(() => {
             </div>
         </div>
 
-        <!-- Data Table Section -->
         <div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg dark:shadow-dark-900/50 border border-gray-200 dark:border-dark-700 p-6 transition-colors duration-300">
             <DataTable :headers="headers" :items="expenses" :loading="loading">
                 <template #tanggal="{ item }">

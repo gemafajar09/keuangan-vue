@@ -9,7 +9,7 @@ const authStore = useAuthStore();
 const submitting = ref(false);
 
 const form = reactive({
-    category: 'Operational', // Default
+    category: 'Operational',
     nominal: 0,
     tanggal: new Date().toISOString().split('T')[0],
     keterangan: ''
@@ -19,7 +19,7 @@ const submitForm = async () => {
     submitting.value = true;
     try {
         const payload = {
-            userId: authStore.user?.id || 9007199254740991, // Default or from store
+            userId: authStore.user?.id || 9007199254740991,
             category: form.category,
             nominal: Number(form.nominal),
             tanggal: form.tanggal,
@@ -27,7 +27,7 @@ const submitForm = async () => {
         };
 
         await financeApi.storeExpense(payload);
-        router.push({ name: 'expense' }); // Redirect back to list
+        router.push({ name: 'expense' });
     } catch (error) {
         console.error('Failed to save expense:', error);
         alert('Failed to save expense');
@@ -72,14 +72,6 @@ const submitForm = async () => {
                             <option value="Transport">Transport</option>
                             <option value="Others">Others</option>
                         </select>
-                         <!-- Fallback text input if free text is needed -->
-                        <!-- <input 
-                            v-model="form.category" 
-                            type="text" 
-                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
-                            placeholder="e.g. Operational, Food, Transport"
-                            required
-                        > -->
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Nominal</label>

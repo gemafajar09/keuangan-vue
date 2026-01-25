@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import AppSidebar from '@/components/AppSidebar.vue';
-import AppNavbar from '@/components/AppNavbar.vue';
+import AppSidebar from '@/components/App/AppSidebar.vue';
+import AppNavbar from '@/components/App/AppNavbar.vue';
 
 const isSidebarOpen = ref(false);
 
